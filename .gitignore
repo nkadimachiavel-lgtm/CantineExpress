@@ -1,0 +1,9 @@
+# Ces fichiers restent sur chaque ordinateur : on ne les partage pas.
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+media/
+donnees/sorties/
+.ipynb_checkpoints/
