@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% comment %}
+Page : suivi.  Responsable : NKADI Galvani Machiavel
+Informations reçues : commande.code, commande.etat, commande.get_etat_display,
+  commande.creneau.heure, commande.annulable, commande.total, commande.lignes.all
+À FAIRE :
+  1. afficher les étapes : confirmée, en préparation, prête, retirée ;
+  2. montrer le code de retrait en grand ;
+  3. ajouter le bouton d'annulation, seulement si commande.annulable :
+     formulaire POST vers {% url 'suivi_annuler' commande.id %}.
+{% endcomment %}
+{% block titre %}Ma commande{% endblock %}
+{% block contenu %}
+<h1>Ma commande</h1>
+<p>Code : <strong>{{ commande.code }}</strong></p>
+<p>État : {{ commande.get_etat_display }}, retrait à {{ commande.creneau.heure|time:"H:i" }}</p>
+{% endblock %}

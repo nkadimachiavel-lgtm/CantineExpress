@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% comment %}
+Page d'inscription. Elle crée toujours un compte étudiant (back-end : professeur).
+{% endcomment %}
+{% block titre %}Créer un compte étudiant{% endblock %}
+{% block contenu %}
+<h1>Créer un compte étudiant</h1>
+<form method="post">{% csrf_token %}{{ formulaire.as_p }}<button>Créer mon compte</button></form>
+{% endblock %}

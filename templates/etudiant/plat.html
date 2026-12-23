@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% comment %}
+Page : fiche d'un plat.  Responsable : WAMBA Gemima Julia Christie
+Informations reçues : menu (voir menu.html), et aussi menu.plat.description, menu.plat.ingredients
+À FAIRE :
+  1. afficher la photo et les ingrédients ;
+  2. choisir la quantité (de 1 à 10) ;
+  3. afficher : « Une allergie ? Demande à la cantine avant de commander. »
+{% endcomment %}
+{% block titre %}Fiche du plat{% endblock %}
+{% block contenu %}
+<h1>Fiche du plat</h1>
+<h2>{{ menu.plat.nom }}</h2>
+{# Ce formulaire fonctionne déjà : il ajoute une portion au panier. #}
+<form method="post" action="{% url 'panier_ajouter' %}">
+  {% csrf_token %}{# obligatoire dans chaque formulaire : protège contre les faux envois #}
+  <input type="hidden" name="menu_id" value="{{ menu.id }}">
+  <input type="hidden" name="quantite" value="1">
+  <button>Ajouter au panier</button>
+</form>
+{% endblock %}
