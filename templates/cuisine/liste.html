@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% comment %}
+Page : cuisine.  Responsable de la liste : ONKOUO Emmanuel Fils
+                 Responsable des actions : MISSAMOU Dieumerci
+Informations reçues :
+  a_preparer : le nombre de portions qui restent à préparer, par plat
+  les trois listes de commandes : voir _colonnes.html
+À FAIRE (Emmanuel) : afficher « Reste à préparer » avec a_preparer.items
+À FAIRE (Dieumerci) : recharger les colonnes toutes les 5 secondes, avec HTMX :
+  hx-get="{% url 'cuisine_colonnes' %}" hx-trigger="every 5s" sur le bloc ci-dessous,
+  puis afficher un message si le réseau coupe (événement htmx:sendError).
+{% endcomment %}
+{% block titre %}Cuisine, service de midi{% endblock %}
+{% block contenu %}
+<h1>Cuisine, service de midi</h1>
+<div id="colonnes">{% include "cuisine/_colonnes.html" %}</div>
+{% endblock %}

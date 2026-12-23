@@ -1,0 +1,17 @@
+{% comment %}
+Les trois colonnes de la cuisine. Ce morceau de page est rechargé tout seul.
+Responsable des colonnes : ONKOUO Emmanuel Fils
+Responsable des boutons  : MISSAMOU Dieumerci
+
+Informations reçues : a_commencer, en_preparation, pretes (déjà rangées par heure)
+À FAIRE (Emmanuel) : faire trois vraies colonnes, avec les plats de chaque commande :
+  commande.lignes.all, puis ligne.quantite et ligne.menu.plat.nom
+À FAIRE (Dieumerci) : un formulaire POST vers {% url 'cuisine_avancer' commande.id %}
+  avec un champ caché « etat » : en_preparation, prete ou retiree.
+{% endcomment %}
+<h2>À préparer</h2>
+{% for commande in a_commencer %}<p>{{ commande.code }}, {{ commande.creneau.heure|time:"H:i" }}</p>{% empty %}<p>Rien.</p>{% endfor %}
+<h2>En préparation</h2>
+{% for commande in en_preparation %}<p>{{ commande.code }}, {{ commande.creneau.heure|time:"H:i" }}</p>{% empty %}<p>Rien.</p>{% endfor %}
+<h2>Prêtes</h2>
+{% for commande in pretes %}<p>{{ commande.code }}, {{ commande.creneau.heure|time:"H:i" }}</p>{% empty %}<p>Rien.</p>{% endfor %}

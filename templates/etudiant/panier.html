@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% comment %}
+Page : panier.  Responsable : MOUANDA Elohim Winner
+Informations reçues :
+  lignes : pour chacune, ligne.menu.plat.nom, ligne.quantite, ligne.sous_total, ligne.menu.id
+  total  : le montant à payer à la caisse
+À FAIRE :
+  1. afficher les plats choisis avec leur photo ;
+  2. montrer le total ;
+  3. permettre de retirer un plat : formulaire POST vers {% url 'panier_retirer' %},
+     avec un champ caché menu_id.
+{% endcomment %}
+{% block titre %}Mon panier{% endblock %}
+{% block contenu %}
+<h1>Mon panier</h1>
+{% for ligne in lignes %}
+  <p>{{ ligne.quantite }} × {{ ligne.menu.plat.nom }} : {{ ligne.sous_total|stringformat:"d" }} F</p>
+{% empty %}
+  <p>Ton panier est vide.</p>
+{% endfor %}
+<p>Total : {{ total|stringformat:"d" }} F, à payer à la caisse.</p>
+<a href="{% url 'heure' %}">Choisir mon heure</a>
+{% endblock %}

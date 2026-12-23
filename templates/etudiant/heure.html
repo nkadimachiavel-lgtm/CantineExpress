@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% comment %}
+Page : heure de retrait.  Responsable : MAHAMBOULT FLORENTHIEL Paul
+Informations reçues :
+  creneaux : pour chacun, creneau.id, creneau.heure, creneau.places_libres
+  lignes, total : le panier
+À FAIRE :
+  1. afficher les heures disponibles sous forme de gros boutons ;
+  2. griser une heure complète (places_libres vaut 0) ;
+  3. faire le bouton « Commander pour 12 h 20 ».
+{% endcomment %}
+{% block titre %}À quelle heure tu passes ?{% endblock %}
+{% block contenu %}
+<h1>À quelle heure tu passes ?</h1>
+<form method="post">
+  {% csrf_token %}
+  {% for creneau in creneaux %}
+    <label><input type="radio" name="creneau_id" value="{{ creneau.id }}" required> {{ creneau.heure|time:"H:i" }} ({{ creneau.places_libres }} places)</label><br>
+  {% endfor %}
+  <button>Commander</button>
+</form>
+{% endblock %}

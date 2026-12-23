@@ -1,0 +1,28 @@
+{# Page de base commune à toutes les pages.  Responsable : NKOMBO MATSIBA Christ (chef de branche) #}
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}CantineExpress{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/htmx.min.js' %}" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <a href="{% url 'accueil' %}">CantineExpress</a>
+    {# À FAIRE (Christ) : la navigation. Ce qu'elle montre dépend de user.role. #}
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button>Se déconnecter</button></form>
+    {% else %}
+      <a href="{% url 'connexion' %}">Se connecter</a>
+    {% endif %}
+  </header>
+  <main>
+    {# Les messages du back-end : « Il ne reste pas assez de... » #}
+    {% for message in messages %}<p class="message {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+    {% block contenu %}{% endblock %}
+  </main>
+</body>
+</html>

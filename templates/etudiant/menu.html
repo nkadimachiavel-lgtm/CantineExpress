@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% comment %}
+Page : menu du jour.  Responsable : BIKINDOU KUIKAMA Light
+Informations reçues :
+  jour  : la date du menu
+  menus : la liste. Pour chacun : menu.id, menu.reste, menu.epuise,
+          menu.plat.nom, menu.plat.prix, menu.plat.photo.url, menu.plat.type
+À FAIRE :
+  1. afficher les plats avec photo et prix ;
+  2. ajouter les filtres plats et boissons ;
+  3. griser un plat épuisé.
+{% endcomment %}
+{% block titre %}On mange quoi ce midi ?{% endblock %}
+{% block contenu %}
+<h1>On mange quoi ce midi ?</h1>
+<ul>
+  {% for menu in menus %}
+    <li><a href="{% url 'plat' menu.id %}">{{ menu.plat.nom }}</a> : {{ menu.plat.prix }} F, reste {{ menu.reste }}</li>
+  {% empty %}
+    <li>Le menu n’est pas encore publié.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

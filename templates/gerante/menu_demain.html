@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% comment %}
+Page : gérante.  Responsable : SALLA Joss
+Informations reçues :
+  demain : la date
+  plats  : pour chacun, element.plat (nom, prix, photo),
+           element.prevision (quantite_prevue, moyenne_reference, erreur_habituelle) ou rien,
+           element.menu (quantite) si le plat est déjà publié
+  donnees_essai : vrai si l'IA a appris sur des ventes inventées.
+                  L'écran DOIT le dire : la gérante ne doit pas s'y fier.
+À FAIRE :
+  1. faire le tableau du menu de demain ;
+  2. afficher la prévision et les quantités ;
+  3. ajouter le bouton « publier le menu ».
+{% endcomment %}
+{% block titre %}Menu de demain{% endblock %}
+{% block contenu %}
+<h1>Menu de demain</h1>
+{% if donnees_essai %}<p>Attention : ces prévisions viennent de données d’essai.</p>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {% for element in plats %}
+    <p>
+      <label for="q{{ element.plat.id }}">{{ element.plat.nom }}</label>
+      {% if element.prevision %}(prévu : {{ element.prevision.quantite_prevue }}){% endif %}
+      <input id="q{{ element.plat.id }}" type="number" min="0" name="quantite_{{ element.plat.id }}" value="{{ element.menu.quantite }}">
+    </p>
+  {% endfor %}
+  <button>Publier le menu</button>
+</form>
+{% endblock %}

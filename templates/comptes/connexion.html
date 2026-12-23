@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% comment %}
+Page de connexion. Le formulaire est fourni par Django (back-end : professeur).
+{% endcomment %}
+{% block titre %}Se connecter{% endblock %}
+{% block contenu %}
+<h1>Se connecter</h1>
+<form method="post">
+  {% csrf_token %}{{ form.as_p }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button>Se connecter</button>
+</form>
+<a href="{% url 'inscription' %}">Créer un compte étudiant</a>
+{% endblock %}
