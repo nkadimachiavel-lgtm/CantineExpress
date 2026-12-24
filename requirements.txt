@@ -6,4 +6,3 @@ numpy>=1.26           # les calculs
 pandas>=2.1           # les tableaux de ventes
 matplotlib>=3.8       # les graphiques
 scikit-learn>=1.4     # l'intelligence artificielle
-psycopg[binary]>=3.1  # PostgreSQL, utilisé sur le vrai serveur

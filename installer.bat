@@ -13,8 +13,22 @@ if errorlevel 1 (
 )
 if not exist ".venv\Scripts\python.exe" "%PY%" -m venv .venv
 if errorlevel 1 goto erreur
-".venv\Scripts\python.exe" -m pip install -r requirements.txt
-if errorlevel 1 goto erreur
+
+rem Si la connexion coupe, on recommence, jusqu'a 8 fois.
+rem Les fichiers deja telecharges en entier ne sont pas repris a zero.
+set ESSAI=0
+:telecharger
+set /a ESSAI+=1
+echo Installation des outils, essai %ESSAI% sur 8...
+".venv\Scripts\python.exe" -m pip install --timeout 60 --retries 10 -r requirements.txt
+if not errorlevel 1 goto base
+if %ESSAI% GEQ 8 goto erreur
+echo La connexion a coupe. Nouvel essai dans 15 secondes.
+timeout /t 15 /nobreak >nul
+goto telecharger
+
+:base
+rem On cree la base de donnees, puis les donnees d'essai.
 ".venv\Scripts\python.exe" manage.py migrate
 if errorlevel 1 goto erreur
 ".venv\Scripts\python.exe" manage.py creer_demo

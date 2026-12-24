@@ -1,0 +1,3 @@
+# Pour le vrai serveur seulement : les outils de base, plus PostgreSQL.
+-r requirements.txt
+psycopg[binary]>=3.1  # PostgreSQL, utilisé sur le vrai serveur
