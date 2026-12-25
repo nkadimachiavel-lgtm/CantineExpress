@@ -7,17 +7,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titre %}CantineExpress{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
   <script src="{% static 'js/htmx.min.js' %}" defer></script>
 </head>
 <body>
   <header class="entete">
     <a href="{% url 'accueil' %}">CantineExpress</a>
     {# À FAIRE (Christ) : la navigation. Ce qu'elle montre dépend de user.role. #}
+
     {% if user.is_authenticated %}
-      <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button>Se déconnecter</button></form>
-    {% else %}
-      <a href="{% url 'connexion' %}">Se connecter</a>
+
+  <nav class="navigation">
+
+    {% if user.role == "etudiant" %}
+      <a href="{% url 'accueil' %}">Menu</a>
+      <a href="{% url 'panier' %}">Mon panier</a>
+
+    {% elif user.role == "cuisinier" %}
+      <a href="{% url 'cuisine' %}">Espace cuisine</a>
+
+    {% elif user.role == "gerante" %}
+      <a href="{% url 'gerante' %}">Gestion du menu</a>
     {% endif %}
+
+  </nav>
+
+  <form method="post" action="{% url 'deconnexion' %}">
+    {% csrf_token %}
+    <button type="submit">Se déconnecter</button>
+  </form>
+
+{% else %}
+  <a href="{% url 'connexion' %}">Se connecter</a>
+{% endif %}
+
   </header>
   <main>
     {# Les messages du back-end : « Il ne reste pas assez de... » #}

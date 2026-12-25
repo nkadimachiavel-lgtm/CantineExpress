@@ -1,17 +1,134 @@
+
 {% extends "base.html" %}
-{% comment %}
-Page : suivi.  Responsable : NKADI Galvani Machiavel
-Informations reçues : commande.code, commande.etat, commande.get_etat_display,
-  commande.creneau.heure, commande.annulable, commande.total, commande.lignes.all
-À FAIRE :
-  1. afficher les étapes : confirmée, en préparation, prête, retirée ;
-  2. montrer le code de retrait en grand ;
-  3. ajouter le bouton d'annulation, seulement si commande.annulable :
-     formulaire POST vers {% url 'suivi_annuler' commande.id %}.
-{% endcomment %}
-{% block titre %}Ma commande{% endblock %}
+{% load static %}
+
+{% block titre %}Suivi de ma commande{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/suivi.css' %}">
+{% endblock %}
+
 {% block contenu %}
-<h1>Ma commande</h1>
-<p>Code : <strong>{{ commande.code }}</strong></p>
-<p>État : {{ commande.get_etat_display }}, retrait à {{ commande.creneau.heure|time:"H:i" }}</p>
+
+<div class="suivi-commande">
+
+    <header class="suivi-entete">
+        <h1>Suivi de ma commande</h1>
+        <p>Consultez l'évolution de votre commande.</p>
+    </header>
+
+    <section class="code-retrait">
+        <p>Votre code de retrait</p>
+        <strong>{{ commande.code }}</strong>
+        <small>Présentez ce code lors du retrait.</small>
+    </section>
+
+    <section class="infos-commande">
+        <div>
+            <span>Heure de retrait</span>
+            <strong>{{ commande.creneau.heure|time:"H:i" }}</strong>
+        </div>
+
+        <div>
+            <span>État actuel</span>
+            <strong>{{ commande.get_etat_display }}</strong>
+        </div>
+    </section>
+
+    {% if commande.etat == "annulee" %}
+
+        <div class="message-annulation">
+            <strong>Commande annulée</strong>
+            <p>Cette commande ne sera pas préparée.</p>
+        </div>
+
+    {% else %}
+
+        <section class="section-progression">
+            <h2>Progression de votre commande</h2>
+
+            <ol class="progression">
+
+                <li class="etape
+                    {% if commande.etat == 'confirmee' %}
+                        etape-actuelle
+                    {% elif commande.etat == 'en_preparation' or commande.etat == 'prete' or commande.etat == 'retiree' %}
+                        etape-terminee
+                    {% endif %}">
+                    <span class="etape-cercle">
+                        {% if commande.etat == 'en_preparation' or commande.etat == 'prete' or commande.etat == 'retiree' %}
+                            &#10003;
+                        {% else %}
+                            1
+                        {% endif %}
+                    </span>
+                    <span>Commande confirmée</span>
+                </li>
+
+                <li class="etape
+                    {% if commande.etat == 'en_preparation' %}
+                        etape-actuelle
+                    {% elif commande.etat == 'prete' or commande.etat == 'retiree' %}
+                        etape-terminee
+                    {% endif %}">
+                    <span class="etape-cercle">
+                        {% if commande.etat == 'prete' or commande.etat == 'retiree' %}
+                            &#10003;
+                        {% else %}
+                            2
+                        {% endif %}
+                    </span>
+                    <span>En préparation</span>
+                </li>
+
+                <li class="etape
+                    {% if commande.etat == 'prete' %}
+                        etape-actuelle
+                    {% elif commande.etat == 'retiree' %}
+                        etape-terminee
+                    {% endif %}">
+                    <span class="etape-cercle">
+                        {% if commande.etat == 'retiree' %}
+                            &#10003;
+                        {% else %}
+                            3
+                        {% endif %}
+                    </span>
+                    <span>Commande prête</span>
+                </li>
+
+                <li class="etape
+                    {% if commande.etat == 'retiree' %}
+                        etape-terminee
+                    {% endif %}">
+                    <span class="etape-cercle">
+                        {% if commande.etat == 'retiree' %}
+                            &#10003;
+                        {% else %}
+                            4
+                        {% endif %}
+                    </span>
+                    <span>Commande retirée</span>
+                </li>
+
+            </ol>
+        </section>
+
+    {% endif %}
+
+    {% if commande.annulable %}
+        <form method="post"
+              action="{% url 'suivi_annuler' commande.id %}"
+              class="form-annulation">
+
+            {% csrf_token %}
+
+            <button type="submit" class="bouton-annulation">
+                Annuler ma commande
+            </button>
+        </form>
+    {% endif %}
+
+</div>
+
 {% endblock %}
